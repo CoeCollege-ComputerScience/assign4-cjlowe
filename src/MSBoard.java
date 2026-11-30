@@ -2,8 +2,9 @@ import java.util.Random;
 
 public class MSBoard {
     private MSCell[][] squares;
-    private int rows;
-    private int cols;
+    private boolean[][] revealed;
+    private final int rows;
+    private final int cols;
     private int numBombs;
     private int numRevealed;
 
@@ -11,8 +12,26 @@ public class MSBoard {
         rows = r;
         cols = c;
         squares = new MSCell[r][c];
+        revealed = new boolean[r][c];
         numBombs = (int)((r * c) * diff);
         populateBombs(numBombs);
+    }
+
+    public int getNumRevealed(){
+        numRevealed = revealedSpots();
+        return numRevealed;
+    }
+
+    private int revealedSpots(){
+        int count = 0;
+        for (boolean[] squareRow : revealed) {
+            for (boolean square : squareRow){
+                if (square){
+                    count++;
+                }
+            }
+        }
+        return count;
     }
 
     public int getNum(int row, int col) throws GameOverException {
@@ -32,10 +51,18 @@ public class MSBoard {
         total += isBomb(row - 1, col - 1);
         total += isBomb(row - 1, col);
 
+        markAsRevealed(row,col);
+
         return total;
     }
 
-    private void populateBombs(int amount){
+    private void markAsRevealed(int r, int c){
+        if (!revealed[r][c]){
+            revealed[r][c] = true;
+        }
+    }
+
+    public void populateBombs(int amount){
         Random rand = new Random();
         int bombsPlaced = 0;
         while (bombsPlaced < amount){
