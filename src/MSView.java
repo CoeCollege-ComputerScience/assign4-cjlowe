@@ -9,25 +9,30 @@ public class MSView extends JPanel {
     private MSListener ml;
     private JLabel message;
 
+
     public MSView(int r, int c) {
         labels = new MSLabel[r][c];
-
-        setLayout(new GridLayout(r, c, 0, 0));
+        setLayout(new BorderLayout());
 
         message = new JLabel("Minesweeper", JLabel.CENTER);
         message.setFont(new Font("Arial", Font.BOLD, 24));
-
         add(message, BorderLayout.NORTH);
 
-        JPanel board = new JPanel();
-
+        // Create a separate panel for the squares
+        JPanel board = new JPanel(new GridLayout(r, c, 0, 0));
         for (int i = 0; i < r; i++) {
             for (int j = 0; j < c; j++) {
                 labels[i][j] = new MSLabel(i, j);
-                add(labels[i][j]);
+                board.add(labels[i][j]);
             }
         }
+        add(board, BorderLayout.CENTER);
     }
+
+    public void showMessage(String text){
+        message.setText(text);
+    }
+
 
     public void setController(MSController selected) {
         controller = selected;

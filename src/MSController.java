@@ -52,6 +52,12 @@ public class MSController {
 
     // reveals every square on the board
     public void revealAll(GameOverException j) {
+        if (j.getMessage().equalsIgnoreCase("WIN")){
+            view.showMessage("YOU WIN!");
+        }
+        else{
+            view.showMessage("YOU LOSE");
+        }
         MSCell target = j.getCell();
         boolean flagged;
         for (int r = 0; r < model.getRows(); r++) {
